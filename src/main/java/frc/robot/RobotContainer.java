@@ -1,10 +1,11 @@
 package frc.robot;
 
-import edu.wpi.first.wpilibj.Joystick;
-import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
+import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import edu.wpi.first.wpilibj2.command.Command.InterruptionBehavior;
 import edu.wpi.first.wpilibj2.command.button.CommandJoystick;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.BothMotorDriveCommand;
 import frc.robot.commands.LeftMotorDriveCommand;
 import frc.robot.subsystems.TestSubsystem;
@@ -27,5 +28,16 @@ public class RobotContainer {
         joystick1.button(2).onTrue(new LeftMotorDriveCommand(testSubsystem, joystick1.getHID()));
 
         joystick1.button(1).onTrue(new BothMotorDriveCommand(testSubsystem, joystick1.getHID()));
+
+        CommandScheduler.getInstance().schedule(new SequentialCommandGroup(
+            new LeftMotorDriveCommand(testSubsystem, joystick1.getHID()),
+            new BothMotorDriveCommand(testSubsystem, joystick1.getHID())
+        ).withName("sdfnsjdkfsd"), new ParallelCommandGroup());
+
+        
+        new ParallelRaceGroup()
+
+        Commands.sequence(new LeftMotorDriveCommand(testSubsystem, joystick1.getHID()), new BothMotorDriveCommand(testSubsystem, joystick1.getHID()));
+        
     }
 }

@@ -17,6 +17,11 @@ public class BothMotorDriveCommand extends Command {
     }
 
     @Override
+    public String getName() {
+        return "sdfhsjdf";
+    }
+
+    @Override
     public void execute() {
         double power = -joystick.getY();
 
@@ -32,5 +37,10 @@ public class BothMotorDriveCommand extends Command {
     @Override
     public boolean isFinished() {
         return false;
+    }
+
+    @Override
+    public InterruptionBehavior getInterruptionBehavior() {
+        return InterruptionBehavior.kCancelIncoming;
     }
 }
