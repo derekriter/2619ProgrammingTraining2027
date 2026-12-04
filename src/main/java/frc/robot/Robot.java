@@ -4,7 +4,17 @@
 
 package frc.robot;
 
+import com.pathplanner.lib.events.ScheduleCommandEvent;
+
+import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import edu.wpi.first.wpilibj2.command.ScheduleCommand;
+import edu.wpi.first.wpilibj2.command.button.JoystickButton;
+import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.commands.Drive;
+import frc.robot.subsystems.TankDrive;
 
 public class Robot extends TimedRobot {
     
@@ -23,8 +33,11 @@ public class Robot extends TimedRobot {
     public void teleopInit() {}
     
     @Override
-    public void teleopPeriodic() {}
-    
+    public void teleopPeriodic() {
+        CommandScheduler.getInstance().run();
+    }
+
+
     @Override
     public void disabledInit() {}
     
